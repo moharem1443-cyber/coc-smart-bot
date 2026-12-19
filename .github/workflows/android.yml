@@ -15,7 +15,7 @@ jobs:
           gradle-version: "8.9"
       - run: |
           mkdir app_src
-          unzip -q android-app.zip -d app_src
+          unzip -q "$(ls android-app-v*.zip | sort -V | tail -1)" -d app_src
           cd app_src
           gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
